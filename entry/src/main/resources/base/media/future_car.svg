@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11162E"/><stop offset="1" stop-color="#322F75"/></linearGradient></defs>
+  <rect width="1200" height="720" rx="48" fill="url(#g)"/>
+  <circle cx="980" cy="120" r="180" fill="#00D4FF" opacity=".12"/>
+  <path d="M248 430c41-83 113-132 217-146h226c79 8 145 55 198 146l76 20v105H221V450z" fill="#DDE5FF"/>
+  <path d="M426 310h249c51 9 92 40 126 94H350c22-39 47-70 76-94z" fill="#00D4FF" opacity=".48"/>
+  <circle cx="400" cy="548" r="74" fill="#10152C"/><circle cx="400" cy="548" r="32" fill="#6C63FF"/>
+  <circle cx="814" cy="548" r="74" fill="#10152C"/><circle cx="814" cy="548" r="32" fill="#6C63FF"/>
+  <text x="72" y="112" fill="#FFFFFF" font-size="54" font-family="sans-serif" font-weight="700">FUTURE MOBILITY</text>
+  <text x="76" y="164" fill="#B7C0D8" font-size="28" font-family="sans-serif">智能开启下一程</text>
+</svg>

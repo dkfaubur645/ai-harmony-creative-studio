@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b16">
+  <title>AI鸿蒙创意工坊 · 网页实操版</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <button class="brand" data-page="home">
+        <span class="brand-mark">AI</span>
+        <span><b>AI鸿蒙创意工坊</b><small>多模态创作智能体</small></span>
+      </button>
+      <nav>
+        <button class="nav active" data-page="home"><span>⌂</span>首页</button>
+        <button class="nav" data-page="agent"><span>AI</span>AI Agent</button>
+        <button class="nav" data-page="chat"><span>聊</span>AI 对话</button>
+        <button class="nav" data-page="copy"><span>文</span>AI 文案</button>
+        <button class="nav" data-page="image"><span>图</span>AI 图片</button>
+        <button class="nav" data-page="ppt"><span>演</span>AI PPT</button>
+        <button class="nav" data-page="video"><span>影</span>AI 视频</button>
+        <button class="nav" data-page="works"><span>库</span>作品库</button>
+      </nav>
+      <div class="context-card">
+        <span class="status-dot"></span>
+        <div><b>共享项目上下文</b><small id="contextLabel">尚未创建项目</small></div>
+        <button id="clearContext" title="清空项目">×</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <h1 id="pageTitle">创意工作台</h1>
+          <p id="pageSubtitle">一句话，让灵感成为作品</p>
+        </div>
+        <div class="server-status"><i id="serverDot"></i><span id="serverText">检测服务…</span></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-glow"></div>
+          <div class="hero-copy">
+            <span class="eyebrow">HARMONYOS NEXT · AI AGENT</span>
+            <h2>创意无限，<em>AI赋能</em><br>让想法成为作品</h2>
+            <p>面向学生、教师、创业团队和小微企业，一套上下文完成文案、图片、PPT与视频。</p>
+            <div class="hero-actions">
+              <button class="primary" data-page="chat">开始创作</button>
+              <button class="ghost" data-page="works">查看作品</button>
+            </div>
+            <form class="hero-prompt" id="heroPromptForm">
+              <input id="heroPromptInput" placeholder="描述你想完成的作品，例如：为校园咖啡节做整套宣传">
+              <button type="submit">生成方案 →</button>
+            </form>
+          </div>
+          <div class="ai-orb"><span>AI</span></div>
+        </div>
+        <div class="section-head"><div><span>创作能力</span><h3>四个窗口，同一项目</h3></div><p>内容自动衔接</p></div>
+        <div class="capability-grid">
+          <button class="cap-card blue" data-page="copy"><b>文</b><span><strong>AI 文案</strong><small>品牌、营销与脚本</small></span><i>→</i></button>
+          <button class="cap-card violet" data-page="image"><b>图</b><span><strong>AI 图片</strong><small>海报与视觉方案</small></span><i>→</i></button>
+          <button class="cap-card orange" data-page="ppt"><b>演</b><span><strong>AI PPT</strong><small>结构、内容与演示</small></span><i>→</i></button>
+          <button class="cap-card pink" data-page="video"><b>影</b><span><strong>AI 视频</strong><small>脚本、分镜与任务</small></span><i>→</i></button>
+        </div>
+        <div class="workflow-card">
+          <div><span class="eyebrow">ONE PROJECT · ONE CONTEXT</span><h3>从需求到作品，一条链路完成</h3><p>每一步都会继承项目主题、受众、卖点与视觉风格。</p></div>
+          <ol>
+            <li><b>01</b><span>需求沟通<small>AI 对话梳理目标</small></span></li>
+            <li><b>02</b><span>文案生成<small>标题与营销表达</small></span></li>
+            <li><b>03</b><span>视觉设计<small>海报与主视觉</small></span></li>
+            <li><b>04</b><span>PPT 构建<small>结构与真实文件</small></span></li>
+            <li><b>05</b><span>视频输出<small>脚本、分镜与任务</small></span></li>
+          </ol>
+        </div>
+        <div class="section-head compact business-head">
+          <div><span>BUSINESS AGENTS</span><h3>业务场景智能体</h3></div>
+          <p>点击后自动带入目标和工具组合</p>
+        </div>
+        <div class="business-grid">
+          <button class="business-card" data-business-goal="为教师制作一套AI赋能课堂教学课件，包含课堂导入、知识讲解、互动练习、课后总结、PDF资料摘要和思维导图" data-business-outputs="4,0,2,8,10,11">
+            <i>教</i><b>教育课件 Agent</b><small>对话澄清 · 文案 · PPT · PDF · 导图 · RAG</small><span>适合教师、学生和课程展示</span>
+          </button>
+          <button class="business-card" data-business-goal="制作校园AI学习助手创业路演BP，面向创新创业比赛评委，包含产品定位、市场分析、商业模式、PPT和宣传视频" data-business-outputs="0,1,2,3,7,10">
+            <i>创</i><b>创业路演 Agent</b><small>文案 · 图片 · PPT · 视频 · 数据 · 导图</small><span>适合创业团队和比赛答辩</span>
+          </button>
+          <button class="business-card" data-business-goal="为夏日冰饮新品做电商种草和小红书推广，生成卖点文案、海报主视觉、短视频脚本、配音文案和背景音乐方案" data-business-outputs="0,1,3,5,6">
+            <i>商</i><b>电商营销 Agent</b><small>文案 · 图片 · 视频 · 语音 · 音乐</small><span>适合小微企业和门店推广</span>
+          </button>
+          <button class="business-card" data-business-goal="把一批会议资料整理成周报和汇报方案，输出数据分析、PDF摘要、Excel图表建议、思维导图和知识库问答" data-business-outputs="7,8,9,10,11">
+            <i>办</i><b>办公文档 Agent</b><small>数据 · PDF · Excel · 导图 · RAG</small><span>适合办公资料整理和汇报</span>
+          </button>
+          <button class="business-card" data-business-goal="为企业运营团队整理用户反馈，生成客服FAQ、运营改进建议、数据分析和知识库沉淀方案" data-business-outputs="4,0,7,11">
+            <i>企</i><b>企业运营 Agent</b><small>对话 · 文案 · 数据 · 知识库</small><span>适合客服、私域和用户反馈</span>
+          </button>
+          <button class="business-card" data-business-goal="为品牌活动制作一分钟多媒体传播方案，生成口播文案、海报、5秒视频任务、配音脚本和背景音乐风格" data-business-outputs="0,1,3,5,6">
+            <i>媒</i><b>多媒体内容 Agent</b><small>文案 · 图片 · 视频 · 语音 · 音乐</small><span>适合短视频、宣传片和现场演示</span>
+          </button>
+        </div>
+        <div class="section-head compact platform-head">
+          <div><span>MULTI-PLATFORM</span><h3>一套 Agent，适配多端</h3></div>
+          <p>后端统一 API，客户端分别实现最佳体验</p>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card ready"><b>鸿蒙 ArkTS</b><small>当前主工程</small><p>真机 App、ArkUI、多端自适应、作品库本地保存。</p></article>
+          <article class="platform-card ready"><b>Web / PWA</b><small>当前可演示</small><p>浏览器实操、四流程展示、作品库、业务 Agent。</p></article>
+          <article class="platform-card plan"><b>Android Native</b><small>Kotlin / Compose</small><p>复用 FastAPI 接口，实现 Android 原生客户端。</p></article>
+          <article class="platform-card plan"><b>React Native</b><small>iOS / Android</small><p>用同一套 TypeScript SDK 快速做跨端 App。</p></article>
+          <article class="platform-card plan"><b>Flutter</b><small>Dart 多端</small><p>适合统一 UI、移动端和桌面端共用组件。</p></article>
+          <article class="platform-card plan"><b>小程序 / PC</b><small>微信 / 桌面端</small><p>面向课堂、企业和轻量分享场景扩展。</p></article>
+        </div>
+        <div class="pipeline-card" id="pipelineCard">
+          <div class="pipeline-intro">
+            <span class="eyebrow">LIVE CREATION PIPELINE</span>
+            <h3>一键打通四个真实流程</h3>
+            <p>同一主题依次生成文案、主视觉、PPTX 和 5 秒视频；结果自动进入作品库。</p>
+          </div>
+          <div class="pipeline-action">
+            <label for="pipelinePrompt">项目主题</label>
+            <div>
+              <input id="pipelinePrompt" value="校园AI创意节整合传播" maxlength="500">
+              <button class="primary" id="runPipeline">运行四个流程</button>
+              <button class="ghost" id="runDemo">现场演示 30 秒</button>
+            </div>
+            <div class="prompt-presets">
+              <button data-pipeline-template="奥特曼光之英雄守护校园主题活动，非商业粉丝创意展示">奥特曼特摄</button>
+              <button data-pipeline-template="国风非遗文化节年轻化传播方案">国风非遗</button>
+              <button data-pipeline-template="新能源汽车城市发布会整合传播">新能源车</button>
+              <button data-pipeline-template="社区咖啡馆夏日新品推广">社区咖啡</button>
+            </div>
+          </div>
+          <ol class="pipeline-steps" id="pipelineSteps">
+            <li data-stage="copy"><i>1</i><span><b>AI 文案</b><small>等待开始</small></span></li>
+            <li data-stage="image"><i>2</i><span><b>AI 图片</b><small>等待开始</small></span></li>
+            <li data-stage="ppt"><i>3</i><span><b>AI PPT</b><small>等待开始</small></span></li>
+            <li data-stage="video"><i>4</i><span><b>AI 视频</b><small>等待开始</small></span></li>
+          </ol>
+          <div class="pipeline-result" id="pipelineResult" hidden></div>
+        </div>
+        <div class="home-columns">
+          <div>
+            <div class="section-head compact"><div><span>SMART TEMPLATES</span><h3>快速开始</h3></div><p>点击即可带入需求</p></div>
+            <div class="template-grid">
+              <button class="template-card" data-template="为校园创新项目生成一套5分钟路演方案"><i>路演</i><b>校园创新路演</b><small>文案 · PPT · 演讲结构</small></button>
+              <button class="template-card" data-template="为夏日冰饮新品生成社交媒体宣传方案"><i>新品</i><b>新品营销活动</b><small>文案 · 海报 · 短视频</small></button>
+              <button class="template-card" data-template="为教师AI课程生成完整教学展示方案"><i>课程</i><b>课程教学展示</b><small>提纲 · PPT · 课堂素材</small></button>
+              <button class="template-card" data-template="为小微企业生成品牌升级与获客方案"><i>品牌</i><b>企业品牌升级</b><small>定位 · 视觉 · 宣传内容</small></button>
+            </div>
+          </div>
+          <div>
+            <div class="section-head compact"><div><span>PROJECT OVERVIEW</span><h3>工作台概览</h3></div></div>
+            <div class="overview-card">
+              <div><b id="homeWorkCount">0</b><small>已保存作品</small></div>
+              <div><b>12</b><small>工具 Agent</small></div>
+              <div><b>12</b><small>默认 PPT 页</small></div>
+            </div>
+            <button class="continue-card" data-page="works"><span><b>继续上次创作</b><small id="continueLabel">尚未创建项目</small></span><i>→</i></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-agent">
+        <div class="agent-hero">
+          <div>
+            <span class="eyebrow">LANGGRAPH · MULTI-AGENT ORCHESTRATION</span>
+            <h2>真正理解目标，再选择工具完成作品</h2>
+            <p>输入一个最终目标，AI Agent 会分析需求、规划步骤、调用文案/图片/PPT/视频工具，并在交付前完成一致性审校。</p>
+          </div>
+          <div class="agent-live"><i></i><span>DeepSeek 规划器</span><b>LangGraph 执行</b></div>
+        </div>
+        <div class="agent-grid">
+          <div class="control-panel agent-control">
+            <span class="eyebrow">AGENT GOAL</span>
+            <h2>AI Agent 任务</h2>
+            <label>告诉智能体最终目标
+              <textarea id="agentGoal">为校园AI创意节制作一套面向师生的整合传播方案，包含完整文案、主视觉、5页PPT和5秒宣传视频</textarea>
+            </label>
+            <span class="option-title">需要交付的成果</span>
+            <div class="agent-outputs">
+              <button class="selected" data-agent-output="0"><b>文</b><span>品牌文案</span></button>
+              <button class="selected" data-agent-output="1"><b>图</b><span>主视觉</span></button>
+              <button class="selected" data-agent-output="2"><b>演</b><span>真实PPTX</span></button>
+              <button class="selected" data-agent-output="3"><b>影</b><span>5秒视频</span></button>
+              <button data-agent-output="4"><b>聊</b><span>需求澄清</span></button>
+              <button data-agent-output="5"><b>声</b><span>语音合成</span></button>
+              <button data-agent-output="6"><b>乐</b><span>音乐生成</span></button>
+              <button data-agent-output="7"><b>数</b><span>数据分析</span></button>
+              <button data-agent-output="8"><b>PDF</b><span>PDF处理</span></button>
+              <button data-agent-output="9"><b>XLS</b><span>Excel处理</span></button>
+              <button data-agent-output="10"><b>图谱</b><span>思维导图</span></button>
+              <button data-agent-output="11"><b>库</b><span>知识库RAG</span></button>
+            </div>
+            <label class="knowledge-toggle"><input type="checkbox" id="agentKnowledge" checked> 检索项目知识库并提供来源</label>
+            <div class="agent-actions">
+              <button class="ghost" id="planAgent">先看执行计划</button>
+              <button class="primary" id="runAgent">启动智能体</button>
+            </div>
+            <div class="agent-capabilities">
+              <span>动态规划</span><span>工具选择</span><span>共享记忆</span><span>质量审校</span><span>成果保存</span>
+              <span>语音脚本</span><span>音乐提示词</span><span>PDF摘要</span><span>Excel图表</span><span>思维导图</span>
+            </div>
+          </div>
+          <div class="agent-board">
+            <div class="agent-summary" id="agentSummary">
+              <div class="empty"><b>智</b><p>输入目标后，智能体会生成可执行计划。</p></div>
+            </div>
+            <ol class="agent-steps" id="agentSteps"></ol>
+            <div class="agent-review" id="agentReview" hidden></div>
+            <div class="agent-toolbox">
+              <h3>AI Agent 工具库</h3>
+              <p>核心四流程负责真实作品交付；扩展工具负责规划、解析、摘要、脚本和结构化输出，后续可逐步接入真实模型。</p>
+              <div>
+                <span>文案</span><span>图片</span><span>PPTX</span><span>视频</span>
+                <span>对话</span><span>语音</span><span>音乐</span><span>数据</span>
+                <span>PDF</span><span>Excel</span><span>思维导图</span><span>知识库</span>
+              </div>
+            </div>
+            <div class="device-matrix">
+              <h3>多端适配</h3>
+              <div>
+                <article><b>手机</b><small>单列创作流，底部导航，适合现场演示</small></article>
+                <article><b>折叠屏</b><small>展开后左右分栏，输入和预览并排</small></article>
+                <article><b>平板</b><small>工具面板 + 结果面板，适合课堂协作</small></article>
+                <article><b>PC/2in1</b><small>侧边栏导航，批量处理文件和数据</small></article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-chat">
+        <div class="chat-layout">
+          <div class="assistant-card">
+            <div class="bot">AI</div>
+            <div><h3>你好，我是 AI 创作助手</h3><p>说出目标，我会梳理需求并贯穿四个创作窗口。</p></div>
+          </div>
+          <div class="suggestions">
+            <button>帮我做一套校园活动宣传方案</button>
+            <button>为新品发布梳理核心卖点</button>
+            <button>生成课程路演的创意主线</button>
+            <button>制定一个60秒产品演示流程</button>
+          </div>
+          <div class="messages" id="messages">
+            <article class="message assistant"><small>AI 助手</small><p>你好！先告诉我项目主题、目标受众和希望完成的成果。</p></article>
+          </div>
+          <form class="composer" id="chatForm">
+            <textarea id="chatInput" maxlength="4000" placeholder="输入你的创作需求…"></textarea>
+            <label><input type="checkbox" id="useKnowledge" checked> 使用知识库</label>
+            <button class="primary" type="submit">发送</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page studio copy-theme" id="page-copy">
+        <div class="studio-grid">
+          <div class="control-panel">
+            <span class="eyebrow">COPY AGENT</span><h2>AI 文案</h2><p>生成营销文案、公众号、小红书与广告语。</p>
+            <label>创作主题<textarea id="copyPrompt">校园AI创意节整合传播</textarea></label>
+            <label>目标受众<input id="copyAudience" value="18-30岁年轻人"></label>
+            <div class="chips" data-group="copyStyle"><button class="selected">活泼</button><button>专业</button><button>温暖</button><button>幽默</button></div>
+            <div class="chips" data-group="copyLength"><button class="selected">短文案</button><button>中等</button><button>长文章</button></div>
+            <button class="primary wide generate" data-output="0">生成文案</button>
+          </div>
+          <div class="result-panel" id="copyResult"><div class="empty"><b>文</b><p>填写需求后，AI生成的文案将在这里展示。</p></div></div>
+        </div>
+      </section>
+
+      <section class="page studio image-theme" id="page-image">
+        <div class="studio-grid">
+          <div class="control-panel">
+            <span class="eyebrow">IMAGE AGENT</span><h2>AI 图片</h2><p>生成海报、封面与视觉概念。</p>
+            <label>描述你的想法<textarea id="imagePrompt">校园AI创意节整合传播主视觉海报，主体清晰，构图完整，电影级光影，不要文字、标志和水印</textarea></label>
+            <div class="chips" data-group="imageStyle"><button>写实</button><button>二次元</button><button class="selected">科幻</button><button>特摄感</button><button>国风</button><button>水彩</button></div>
+            <div class="chips" data-group="imageRatio"><button class="selected">1:1</button><button>16:9</button><button>9:16</button><button>4:3</button></div>
+            <button class="primary wide generate" data-output="1">生成图片</button>
+          </div>
+          <div class="result-panel" id="imageResult"><div class="empty"><b>图</b><p>生成结果将显示在这里，成功后可下载并保存作品。</p></div></div>
+        </div>
+      </section>
+
+      <section class="page studio ppt-theme" id="page-ppt">
+        <div class="studio-grid">
+          <div class="control-panel">
+            <span class="eyebrow">PPT AGENT</span><h2>AI PPT</h2><p>从主题生成结构、页面内容与真实 PPTX。</p>
+            <label>PPT主题<textarea id="pptPrompt">校园AI创意节整合传播</textarea></label>
+            <div class="field-pair">
+              <label>使用场景<select id="pptScene"><option>创新创业路演</option><option>课堂教学</option><option>项目答辩</option><option>产品发布</option><option>企业汇报</option></select></label>
+              <label>目标观众<input id="pptAudience" value="评委、教师与创业团队"></label>
+            </div>
+            <span class="option-title">页面数量</span>
+            <div class="chips" data-group="pptPages"><button>10页</button><button class="selected">12页</button><button>15页</button><button>20页</button></div>
+            <span class="option-title">视觉风格</span>
+            <div class="chips" data-group="pptStyle"><button class="selected">科技风</button><button>特摄风</button><button>国风</button><button>商务风</button><button>教育风</button></div>
+            <span class="option-title">模板方案</span>
+            <div class="ppt-templates">
+              <button class="selected" data-ppt-template="深空科技"><i class="template-preview dark"></i><b>深空科技</b><small>比赛与发布会</small></button>
+              <button data-ppt-template="极简商务"><i class="template-preview light"></i><b>极简商务</b><small>汇报与分析</small></button>
+              <button data-ppt-template="清新教育"><i class="template-preview education"></i><b>清新教育</b><small>课程与课堂</small></button>
+            </div>
+            <span class="option-title">主题配色</span>
+            <div class="palette" data-group="pptColor"><button class="selected" aria-label="蓝紫"></button><button aria-label="紫粉"></button><button aria-label="青绿"></button><button aria-label="橙金"></button><button aria-label="黑白"></button></div>
+            <button class="primary wide generate" data-output="2">生成 PPT</button>
+            <div class="generation-note"><b>生成内容</b><span>大纲分析</span><span>12页内容</span><span>统一排版</span><span>PPTX导出</span></div>
+          </div>
+          <div class="result-panel" id="pptResult"><div class="empty"><b>演</b><p>将生成真实可下载的 PPTX，并展示页面结构。</p></div></div>
+        </div>
+      </section>
+
+      <section class="page studio video-theme" id="page-video">
+        <div class="studio-grid">
+          <div class="control-panel">
+            <span class="eyebrow">VIDEO AGENT</span><h2>AI 视频</h2><p>生成脚本、分镜与模型任务。</p>
+            <label>视频主题<textarea id="videoPrompt">校园AI创意节整合传播</textarea></label>
+            <div class="chips" data-group="videoDuration"><button class="selected">5秒视频</button><button>6秒视频</button><button>60秒分镜</button></div>
+            <div class="chips" data-group="videoStyle"><button class="selected">科技感</button><button>特摄感</button><button>国风</button><button>温馨</button><button>电影感</button></div>
+            <div class="chips" data-group="videoRatio"><button class="selected">16:9</button><button>9:16</button><button>1:1</button></div>
+            <button class="primary wide generate" data-output="3">生成视频流程</button>
+          </div>
+          <div class="result-panel" id="videoResult"><div class="empty"><b>影</b><p>5/6秒模式生成真实 MP4；60秒模式生成四窗口完整分镜。</p></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-works">
+        <div class="section-head"><div><span>CREATION LIBRARY</span><h3>我的作品</h3></div><button class="ghost" id="refreshWorks">刷新</button></div>
+        <div class="filter-row"><button class="selected" data-filter="全部">全部</button><button data-filter="文案">文案</button><button data-filter="图片">图片</button><button data-filter="PPT">PPT</button><button data-filter="视频">视频</button><button data-filter="对话">对话</button><button data-filter="语音">语音</button><button data-filter="音乐">音乐</button><button data-filter="数据">数据</button><button data-filter="PDF">PDF</button><button data-filter="Excel">Excel</button><button data-filter="思维导图">思维导图</button><button data-filter="知识库">知识库</button></div>
+        <div class="works-grid" id="worksGrid"><div class="empty"><p>暂无作品，先完成一次创作。</p></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="demo-badge" id="demoBadge" hidden></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/Create",
+    "pages/Category",
+    "pages/Agent",
+    "pages/Result",
+    "pages/PPT",
+    "pages/PPTChat",
+    "pages/Works",
+    "pages/ManjuStudio",
+    "pages/Inspiration",
+    "pages/Profile",
+    "pages/ChatPage",
+    "pages/CopyPage",
+    "pages/ImagePage",
+    "pages/PPTStudio",
+    "pages/VideoPage",
+    "pages/KnowledgePage",
+    "pages/ChatHistoryPage",
+    "pages/SpeechPage"
+  ]
+}

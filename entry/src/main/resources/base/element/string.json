@@ -1,0 +1,6 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "AI鸿蒙创意工坊演示模块" },
+    { "name": "EntryAbility_desc", "value": "AI鸿蒙创意工坊主入口" }
+  ]
+}
